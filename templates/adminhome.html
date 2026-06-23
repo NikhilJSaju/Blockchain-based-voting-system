@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>BlockchainVoting - Admin</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="Free Website Template" name="keywords" />
+    <meta content="Free Website Template" name="description" />
+
+    <!-- Favicon -->
+    <link href="static/static/img/favicon.ico" rel="icon" />
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS Libraries -->
+    <link
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Template Stylesheet -->
+    <link href="static/static/css/style.css" rel="stylesheet" />
+
+    <style>
+      body {
+        background-image: url("static/static/img/login4.jpg");
+        background-size: cover;
+        background-position: center;
+        height: 100vh;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+        font-family: "Open Sans", sans-serif;
+      }
+
+      .hero {
+        background-color: rgba(255, 255, 255, 0.85);
+
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        max-width: 1000px;
+        width: 100%;
+        margin: auto;
+        margin-top: 10px;
+        margin-bottom: auto;
+        padding-bottom: 50px;
+        padding-top: 30px;
+        padding-right: 30px;
+        padding-left: 30px;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 30px;
+        text-align: center;
+        color: #333;
+      }
+
+      .card-deck .card {
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        margin-bottom: 20px;
+      }
+
+      .card-deck .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .card-body {
+        padding: 25px;
+        text-align: center;
+      }
+
+      .card-title {
+        font-size: 22px;
+        font-weight: 600;
+        color: #007bff;
+        margin-bottom: 20px;
+      }
+
+      .card-icon {
+        font-size: 50px;
+        margin-bottom: 20px;
+        color: #007bff;
+      }
+
+      .btn {
+        background-color: #007bff;
+        color: #fff;
+        width: 100%;
+        padding: 15px;
+        font-size: 18px;
+        text-align: center;
+        border-radius: 5px;
+        text-decoration: none;
+        transition: background-color 0.3s ease-in-out;
+      }
+      .btnn {
+        background-color: #007bff;
+        color: #fff;
+        width: 100%;
+        padding: 15px;
+        font-size: 18px;
+        text-align: center;
+        border-radius: 5px;
+        text-decoration: none;
+        transition: background-color 0.3s ease-in-out;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .btn:hover {
+        background-color: #0056b3;
+      }
+
+      .alert {
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="col-md-12">
+      <!-- Flash Messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %} {% for category, message in messages %}
+      <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %} {% endif %} {% endwith %} {% block content %}{% endblock %}
+    </div>
+
+    <div class="hero">
+      <h1>Welcome Admin,</h1>
+      <div class="cards">
+        <div class="card-deck">
+          <div class="card">
+            <div class="card-body">
+              <i class="fas fa-user-plus card-icon"></i>
+              <h5 class="card-title">Add Nominee</h5>
+              <a class="btn" href="{{ url_for('add_nominee') }}"
+                ><b>Add Nominee</b></a
+              >
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <i class="fas fa-users card-icon"></i>
+              <h5 class="card-title">Add Voters</h5>
+              <a class="btn" href="{{ url_for('registration') }}"
+                ><b>Add Voters</b></a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="card-deck">
+          <div class="card">
+            <div class="card-body">
+              <i class="fas fa-poll card-icon"></i>
+              <h5 class="card-title">View Results</h5>
+              <a class="btn" href="{{ url_for('voting_res') }}"
+                ><b>View Results</b></a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="btn" href="{{ url_for('home') }}"><b>Logout</b></a>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

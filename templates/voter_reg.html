@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Online Voting System - Voter Registration</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Online Voting System" name="description">
+
+    <!-- Favicon -->
+    <link href="static/img/favicon.ico" rel="icon">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS Libraries -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-image: url('static/static/img/1.avif');
+            background-size: cover;
+            background-position: center;
+            font-family: 'Open Sans', sans-serif;
+            color: #fff;
+        }
+
+        .navbar {
+            padding: 15px 30px;
+        }
+
+        .nav-link {
+            color: #FFD700 !important;
+            font-size: 1.1em;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #FFC107 !important;
+        }
+
+        .hero-text {
+            background-color: rgba(0, 0, 0, 0.85);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            max-width: 1000px;
+            margin: auto;
+            margin-top: 50px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #FFD700;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        .form-control {
+            background-color: #333;
+            color: #FFD700;
+            border: 2px solid #FFD700;
+        }
+
+        .form-control::placeholder {
+            color: #FFD700;
+            opacity: 0.7;
+        }
+
+        .btn {
+            background-color: #FFD700;
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 1.1em;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            border: none;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: #FFC107;
+            transform: scale(1.05);
+        }
+
+        select.form-control {
+            background-color: #333;
+            color: #FFD700;
+            border: 2px solid #FFD700;
+        }
+
+        .back-to-top {
+            background-color: #FFD700;
+            color: #000;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            line-height: 50px;
+            border-radius: 50%;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-to-top:hover {
+            background-color: #FFC107;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nav Bar Start -->
+    <div class="navbar navbar-expand-lg bg-dark navbar-dark">
+        <div class="container-fluid">
+            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                <div class="navbar-nav ml-auto">
+                    <a href="{{ url_for('adminp') }}" class="nav-item nav-link">Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Nav Bar End -->
+
+    <center>
+        <div class="col-md-8">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </div>
+    </center>
+
+    <!-- Hero Start -->
+    <div class="hero">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="hero-text">
+                        <h1>Voter Registration</h1>
+                        <br>
+                        <div>
+                            <form action="{{ url_for('registration') }}" method="post">
+                                <div class="form-row" style="padding: 20px;">
+                                    <div class="form-group col-md-4">
+                                        <input type="text" name="first_name" class="form-control" placeholder="First Name" required="required">
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <input type="text" name="middle_name" class="form-control" placeholder="Middle Name (optional)">
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <input type="text" name="last_name" class="form-control" placeholder="Last Name" required="required">
+                                    </div>
+                                </div>
+                                <div class="form-row" style="padding: 20px;">
+                                    <div class="form-group col-md-6">
+                                        <input type="number" name="aadhar_id" class="form-control" placeholder="AADHAR Number" required="required" minlength="12" maxlength="12">
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <input type="text" name="voter_id" class="form-control" placeholder="Voter ID" required="required">
+                                    </div>
+                                </div>
+                                <div class="form-row" style="padding: 20px;">
+                                    <div class="form-group col-md-4">
+                                        <input type="email" name="email" class="form-control" placeholder="Email ID" required="required">
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <input type="tel" name="pno" class="form-control" placeholder="Mobile Number" pattern="[0-9]{10}" required="required">
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <input type="number" name="age" class="form-control" placeholder="Age" required="required">
+                                    </div>
+                                </div>
+                                <div class="form-row" style="padding: 20px;">
+                                    <div class="form-group col-md-6">
+                                        <select class="form-control" name="state" required>
+                                            <option value="" disabled selected>Select State</option>
+                                            <option value="Andra Pradesh">Andra Pradesh</option>
+                                            <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                                            <option value="Assam">Assam</option>
+                                            <option value="Bihar">Bihar</option>
+                                            <option value="Chhattisgarh">Chhattisgarh</option>
+                                            <option value="Goa">Goa</option>
+                                            <option value="Gujarat">Gujarat</option>
+                                            <option value="Haryana">Haryana</option>
+                                            <option value="Himachal Pradesh">Himachal Pradesh</option>
+                                            <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                                            <option value="Jharkhand">Jharkhand</option>
+                                            <option value="Karnataka">Karnataka</option>
+                                            <option value="Kerala">Kerala</option>
+                                            <option value="Madya Pradesh">Madya Pradesh</option>
+                                            <option value="Maharashtra">Maharashtra</option>
+                                            <option value="Manipur">Manipur</option>
+                                            <option value="Meghalaya">Meghalaya</option>
+                                            <option value="Mizoram">Mizoram</option>
+                                            <option value="Nagaland">Nagaland</option>
+                                            <option value="Orissa">Orissa</option>
+                                            <option value="Punjab">Punjab</option>
+                                            <option value="Rajasthan">Rajasthan</option>
+                                            <option value="Sikkim">Sikkim</option>
+                                            <option value="Tamil Nadu">Tamil Nadu</option>
+                                            <option value="Telangana">Telangana</option>
+                                            <option value="Tripura">Tripura</option>
+                                            <option value="Uttaranchal">Uttaranchal</option>
+                                            <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                            <option value="West Bengal">West Bengal</option>
+                                            <option disabled style="background-color: #aaa; color: #fff;">UNION Territories</option>
+                                            <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+                                            <option value="Chandigarh">Chandigarh</option>
+                                            <option value="Dadar and Nagar Haveli">Dadar and Nagar Haveli</option>
+                                            <option value="Daman and Diu">Daman and Diu</option>
+                                            <option value="Delhi">Delhi</option>
+                                            <option value="Lakshadeep">Lakshadeep</option>
+                                            <option value="Pondicherry">Pondicherry</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <select class="form-control" name="d_name" required>
+                                            <option value=""disabled selected>Select District</option>
+                                            <option value=""thiruvananthapuram>Thiruvananthapuram</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="col text-center">
+                                        <input class="btn" type="submit" value="Submit">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Hero End -->
+
+    <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

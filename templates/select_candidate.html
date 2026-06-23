@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Online Voting System - Select Candidate</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Online Voting System" name="description">
+
+    <!-- Favicon -->
+    <link href="static/img/favicon.ico" rel="icon">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS Libraries -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-image: url('static/static/static/img/22.jpg');
+            background-size: cover;
+            background-position: center;
+            font-family: 'Open Sans', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            padding: 15px 30px;
+        }
+
+        .nav-link {
+            color: #FFD700 !important;
+            font-size: 1.2em;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #FFC107 !important;
+        }
+
+        .hero-text {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            color: #FFD700;
+            max-width: 800px;
+            margin: auto;
+            margin-top: 50px;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        h4 {
+            font-size: 1.2em;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .candidate-label {
+            background-color: rgba(255, 215, 0, 0.8);
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .candidate-label:hover {
+            transform: scale(1.05);
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        input[type="radio"] {
+            display: none;
+        }
+
+        input[type="radio"]:checked + .candidate-label {
+            border: 3px solid #FFC107;
+        }
+
+        .btn {
+            background-color: #FFD700;
+            color: #000;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 1.2em;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            border: none;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: #FFC107;
+            transform: scale(1.05);
+        }
+
+        .back-to-top {
+            background-color: #FFD700;
+            color: #000;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            line-height: 50px;
+            border-radius: 50%;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-to-top:hover {
+            background-color: #FFC107;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nav Bar Start -->
+    <div class="navbar navbar-expand-lg bg-dark navbar-dark">
+        <div class="container-fluid">
+            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                <div class="navbar-nav ml-auto">
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Nav Bar End -->
+
+    <center>
+        <div class="col-md-8">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </div>
+    </center>
+
+    <!-- Hero Start -->
+    <div class="hero">
+        <div class="container-fluid">
+            <div class="row justify-content-center">
+                <div class="col-sm-12">
+                    <div class="hero-text">
+                        <h1>Select Your Candidate</h1>
+                        <br>
+                        <form action="{{ url_for('select_candidate') }}" method="post">
+                            <div class="row justify-content-center">
+                                {% for candidate in noms %}
+                                    <div class="col-md-4">
+                                        <label class="candidate-label">
+                                            <input type="radio" name="test" value="{{ candidate }}">
+                                            <h4>Candidate: {{ candidate[1] }}</h4>
+                                            <h4>Party: {{ candidate[2] }}</h4>
+                                            <img src="/static/static/logos/{{ candidate[3] }}" style="width:100px; height:100px">
+                                        </label>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                            <div class="row justify-content-center">
+                                <input class="btn" type="submit" value="Vote">
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Hero End -->
+
+    <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
